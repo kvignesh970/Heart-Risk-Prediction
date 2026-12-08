@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+{% load static %}
+
+<style>
+body {
+    background:url("{% static 'images/heart.jpg' %}") no-repeat center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    z-index: -1;
+}
+
+/* MAIN CARD (GLASS UI) */
+.card {
+    width: 750px;
+    max-width:90%;
+    padding: 35px;
+    border-radius: 20px;
+    margin: auto;
+
+    background: rgba(255, 255, 255, 0.35); /* ⬅ stronger */
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.4); /* glass border */
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+
+    color: #111;
+    text-align: center;
+}
+
+/* Patient Section */
+.patient-inline h3{
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+
+    text-align: center;
+    margin-bottom:15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    padding: 25px;
+    margin: 20px 0;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.patient-row {
+    display: flex;
+    justify-content: space-between;  /* left-right alignment */
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    font-size: 15px;
+}
+
+.patient-row span:first-child {
+    font-weight: 600;
+    color: #333;
+}
+
+.patient-row span:last-child {
+    font-weight: 500;
+    color: #000;
+}
+
+/* Titles */
+.card h2, .card h3 {
+    color: #000;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Percentage */
+.percent {
+    font-size: 50px;
+    font-weight: bold;
+    margin: 15px 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.high { color: red; }
+.low { color: green; }
+
+/* Boxes */
+.safe-box {
+    background: #e6ffe6;
+    padding: 15px;
+    border-radius: 10px;
+    color: green;
+    margin: 15px 0;
+}
+
+.risk-box {
+    background: #ffe6e6;
+    padding: 15px;
+    border-radius: 10px;
+    color: red;
+    margin: 15px 0;
+}
+
+/* Precautions */
+.precautions {
+    margin-top: 20px;
+    text-align: left;
+}
+
+/* Button */
+button {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #0072ff;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="card">
+
+    <h2>Prediction Result</h2>
+
+    <!-- Patient Details BOX -->
+    <div class="patient-inline">
+        <h3>Patient Details</h3>
+
+        <div class="patient-row">
+            <span>Age</span><span>{{ age }}</span>
+        </div>
+        <div class="patient-row">
+            <span>Gender</span><span>{{ sex }}</span>
+        </div>
+        <div class="patient-row">
+            <span>BP</span><span>{{ bp }}</span>
+        </div>
+        <div class="patient-row">
+            <span>Cholesterol</span><span>{{ cholesterol }}</span>
+        </div>
+        <div class="patient-row">
+            <span>Sugar</span><span>{{ sugar }}</span>
+        </div>
+        <div class="patient-row">
+            <span>Heart Rate</span><span>{{ heart_rate }}</span>
+        </div>
+        <div class="patient-row">
+            <span>Oldpeak</span><span>{{ oldpeak }}</span>
+        </div>
+    </div>
+    <!-- 🔹 Risk Percentage -->
+    <div class="percent {% if risk_percent > 50 %}high{% else %}low{% endif %}">
+        {{ risk_percent }}%
+    </div>
+
+    <!-- 🔹 Result Box -->
+    {% if prediction == "High Risk" %}
+        <div class="risk-box">
+            ⚠ High Risk Detected
+            <p>Consult a doctor immediately.</p>
+        </div>
+    {% else %}
+        <div class="safe-box">
+            ✅ Safe (Low Risk)
+            <p>Your heart condition appears normal.</p>
+        </div>
+    {% endif %}
+
+    <!-- 🔹 Precautions -->
+    <div class="precautions">
+        <h3>Precautions</h3>
+
+        {% if prediction == "High Risk" %}
+            <ul>
+                <li>Consult a cardiologist immediately</li>
+                <li>Reduce cholesterol intake</li>
+                <li>Avoid smoking and alcohol</li>
+                <li>Monitor blood pressure regularly</li>
+            </ul>
+        {% else %}
+            <ul>
+                <li>Maintain healthy diet</li>
+                <li>Exercise regularly</li>
+                <li>Do periodic health checkups</li>
+                <li>Avoid stress</li>
+            </ul>
+        {% endif %}
+    </div>
+
+    <!-- 🔹 Button -->
+    <a href="{% url 'predict_heart_disease' %}">
+        <button>Try Again</button>
+    </a>
+
+</div>
+</body>
+</html>
