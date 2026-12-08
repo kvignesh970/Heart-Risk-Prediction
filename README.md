@@ -1,6 +1,3 @@
-# Heart-Risk-Prediction
-An intelligent heart attack risk prediction system using machine learning.
-
 # ❤️ Heart Risk Prediction System
 
 ### An Intelligent System for Predicting Heart Attack Risk Using Machine Learning
